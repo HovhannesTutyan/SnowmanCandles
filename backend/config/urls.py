@@ -25,6 +25,7 @@ urlpatterns = [
     path("api/ingredients/", IngredientsPageView.as_view(), name="ingredients"),
     path("api/decorate/", DecoratePageView.as_view(), name="decorate"),
     path("api/", include("orders.urls")),
+    path("api/", include("subscriptions.urls")),
     path("api/", include("shop.urls")),
 ]
 

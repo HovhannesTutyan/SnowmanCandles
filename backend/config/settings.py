@@ -55,6 +55,7 @@ INSTALLED_APPS = [
     "ingredients",
     "decorate",
     "orders",
+    "subscriptions",
     "seo",
 ]
 
@@ -180,7 +181,7 @@ REST_FRAMEWORK = {
     "PAGE_SIZE": 12,
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.AllowAny"],
     # Placing orders is limited per visitor, against spam.
-    "DEFAULT_THROTTLE_RATES": {"orders": "20/hour"},
+    "DEFAULT_THROTTLE_RATES": {"orders": "20/hour", "subscriptions": "10/hour"},
 }
 
 

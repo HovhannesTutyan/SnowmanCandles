@@ -166,7 +166,7 @@ Product images also look best as cut-outs with a transparent background.
 {
   "studio_name": "HugCrafts",
   "accent_color": "#B4451A",
-  "currency": "USD",
+  "currency": "AMD",
   "ticker_messages": ["Winter collection is here", "..."],
   "hero_title": "Little candles for the longest nights.",
   "care_text": "Trim the wick ...",
@@ -189,7 +189,7 @@ Product images also look best as cut-outs with a transparent background.
       "image": "http://127.0.0.1:8000/media/candles/2026/11/roadster.webp",
       "button_text": "",
       "link": { "type": "candle", "slug": "vintage-roadster-candle",
-                "price": "28.00", "product_type_label": "Single candle" }
+                "price": "6000.00", "product_type_label": "Single candle" }
     }
   ],
   "featured_candles": [ /* same shape as /api/candles/ items */ ],
@@ -298,6 +298,29 @@ or the list actions (*confirmed*, *out for delivery*, *delivered*).
 - The basket texts ("Free delivery in 1–2 days", the thank-you message) are under
   **Home → Site content → Basket & checkout**.
 - Spam protection: a hidden form field, and at most 20 orders per visitor per hour.
+
+## Contact page (Home → Site content → Contact page)
+
+`/contact` (and `/en/contact`, `/ru/contact`), opened from **Contact** in the main menu
+and the footer: a title and text, then a card for each of email, phone, Instagram and
+Facebook. Each card opens an email, a call, or the profile in a new tab. Empty boxes hide
+their card; with all four empty the page says the details are coming soon. The same
+details appear in the footer and are shown to Google (search title and description under
+**SEO → Search engine settings → Contact page**).
+
+## Subscriptions (Subscriptions → Subscriptions)
+
+Emails left in the home page's "Be first to see new pieces" form, with the site language
+the visitor used and the date.
+
+- The form checks the email format before sending; the server checks it again. An email is
+  saved once (lowercase); subscribing again after being unsubscribed reactivates it.
+- The thank-you message after subscribing is under **Home → Site content → Newsletter**.
+- **Actions:** download the selected emails as a spreadsheet (CSV), **Unsubscribe selected**
+  (when someone asks to stop) and **Subscribe selected again**. Filter by subscribed,
+  language or date; search by email.
+- Spam protection: a hidden form field, and at most 10 sign-ups per visitor per hour.
+- The site doesn't send emails itself: download the list and use your email service.
 
 ## Search engines (SEO → Search engine settings)
 
@@ -432,7 +455,7 @@ Example item:
   "slug": "vanilla-dream",
   "description": "...",
   "image": "http://127.0.0.1:8000/media/candles/2026/11/vanilla.jpg",
-  "price": "12.50",
+  "price": "6000.00",
   "stock": 10,
   "tint": "#F3E1DB",
   "is_available": true,

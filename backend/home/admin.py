@@ -57,10 +57,14 @@ class HomePageContentAdmin(TranslatedAdmin):
             ("custom_image_1", "custom_image_1_preview"),
             ("custom_image_2", "custom_image_2_preview"),
         ]}),
-        ("Newsletter", {"fields": ["newsletter_title", "newsletter_text"]}),
-        ("Footer & contact", {"fields": [
-            "footer_text", "contact_email", "contact_phone", "instagram_handle",
-        ]}),
+        ("Newsletter", {"fields": ["newsletter_title", "newsletter_text", "newsletter_success_text"]}),
+        ("Footer", {"fields": ["footer_text"]}),
+        ("Contact page", {
+            "fields": ["contact_title", "contact_text", "contact_email", "contact_phone",
+                       "instagram_handle", "facebook_url"],
+            "description": "The Contact page (/contact) and the footer. Leave a box empty to "
+                           "hide it.",
+        }),
         ("Basket & checkout", {"fields": ["delivery_text", "order_success_text"]}),
         ("Product pages", {
             "fields": ["price_note", "ships_in", "care_text", "shipping_text",

@@ -41,6 +41,7 @@ SIMPLE_PAGES = {
     "/candle-care": "care",
     "/ingredients": "ingredients",
     "/decorate": "decorate",
+    "/contact": "contact",
     "/basket": "basket",
     "/checkout": "checkout",
 }
@@ -132,11 +133,19 @@ def paragraphs(value: str) -> list[str]:
     return [plain(p) for p in re.split(r"\n\s*\n", value) if p.strip()]
 
 
-def format_price(amount: Decimal, currency: str) -> str:
+def format_price(amount: Decimal, currency: str, lang: str = "en") -> str:
+    """Like the website (frontend/src/lib/format.ts): "6000 ֏" (hy), "6,000 ֏" (en),
+    "6 000 ֏" (ru), "$24.00"."""
     if currency in CURRENCY_SYMBOLS:
         return f"{CURRENCY_SYMBOLS[currency]}{amount:,.2f}"
     if currency in WHOLE_NUMBER_CURRENCIES:
-        return f"{amount:,.0f} {WHOLE_NUMBER_CURRENCIES[currency]}"
+        sign = WHOLE_NUMBER_CURRENCIES[currency]
+        number = f"{amount:,.0f}"
+        if lang == "hy" and len(number) <= 5:  # Armenian groups only from 5 digits: "6000"
+            number = number.replace(",", "")
+        if lang != "en":
+            number = number.replace(",", " ")
+        return f"{number} {sign}"
     return f"{amount:,.2f} {currency}"
 
 
@@ -208,7 +217,7 @@ class PageBuilder:
             item = model.objects.filter(slug=match[2]).first()
             return self.product(item) if item else self.not_found(product=True)
         kind = SIMPLE_PAGES.get(self.path)
-        if kind in {"care", "ingredients", "decorate"}:
+        if kind in {"care", "ingredients", "decorate", "contact"}:
             return getattr(self, kind)()
         if kind in {"basket", "checkout"}:
             return self.private_page(kind)
@@ -227,6 +236,7 @@ class PageBuilder:
                 (text(self.lang, "decorate_title"), localize("/decorate", self.lang)),
                 (text(self.lang, "ingredients_title"), localize("/ingredients", self.lang)),
                 (text(self.lang, "care_title"), localize("/candle-care", self.lang)),
+                (text(self.lang, "contact_title"), localize("/contact", self.lang)),
             ],
             "nav_label": t("main_menu"),
             "language_label": t("language"),
@@ -238,6 +248,7 @@ class PageBuilder:
             "contact_email": c.contact_email,
             "contact_phone": c.contact_phone,
             "instagram": c.instagram_handle.lstrip("@") if c.instagram_handle else "",
+            "facebook": c.facebook_url,
         }
 
     def share_image(self) -> str:
@@ -263,8 +274,13 @@ class PageBuilder:
             data["email"] = c.contact_email
         if c.contact_phone:
             data["telephone"] = c.contact_phone
+        profiles = []
         if c.instagram_handle:
-            data["sameAs"] = [f"https://www.instagram.com/{c.instagram_handle.lstrip('@')}/"]
+            profiles.append(f"https://www.instagram.com/{c.instagram_handle.lstrip('@')}/")
+        if c.facebook_url:
+            profiles.append(c.facebook_url)
+        if profiles:
+            data["sameAs"] = profiles
         return data
 
     def breadcrumbs(self, name: str, path: str) -> dict:
@@ -296,7 +312,7 @@ class PageBuilder:
             "title": item.title,
             "url": localize(self.product_path(item), self.lang),
             "image": item.image.url if item.image else "",
-            "price": format_price(item.price, self.content.currency),
+            "price": format_price(item.price, self.content.currency, self.lang),
             "type": type_label,
             "available": item.is_available,
         }
@@ -423,7 +439,7 @@ class PageBuilder:
                 "type": type_label,
                 "image": item.image.url if item.image else "",
                 "gallery": [(g.image.url, f"{item.title}: {g.label}") for g in gallery if g.image],
-                "price": format_price(item.price, c.currency),
+                "price": format_price(item.price, c.currency, self.lang),
                 "availability": text(self.lang, "in_stock" if item.is_available else "sold_out"),
                 "delivery_text": c.delivery_text,
                 "price_note": c.price_note,
@@ -556,6 +572,29 @@ class PageBuilder:
                 "gallery": [(g.image.url, g.alt or g.caption, g.caption) for g in gallery if g.image],
                 "cta_title": page.cta_title,
                 "cta_text": page.cta_text,
+            },
+        )
+
+    def contact(self) -> Page:
+        c = self.content
+        title, description = self.page_texts("contact")
+        contact_page = {
+            "@type": "ContactPage",
+            "name": c.contact_title,
+            "url": self.url("/contact"),
+            "inLanguage": HTML_LANG[self.lang],
+            "about": {"@id": self.origin + "/#organization"},
+        }
+        return Page(
+            lang=self.lang, path="/contact", kind="contact", title=title,
+            description=description, image=self.share_image(), image_alt=c.studio_name,
+            json_ld=[self.organization(), contact_page,
+                     self.breadcrumbs(text(self.lang, "contact_title"), "/contact")],
+            body={
+                "heading": c.contact_title,
+                "intro": paragraphs(c.contact_text),
+                "email_label": text(self.lang, "email"),
+                "phone_label": text(self.lang, "phone"),
             },
         )
 

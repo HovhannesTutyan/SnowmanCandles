@@ -73,6 +73,15 @@
     {% if b.gallery %}<section><h2>{{ b.gallery_title }}</h2>{% if b.gallery_text %}<p>{{ b.gallery_text }}</p>{% endif %}
       <ul class="ssr-gallery">{% for src, alt, caption in b.gallery %}<li><figure><img src="{{ src }}" alt="{{ alt }}" loading="lazy" /><figcaption>{{ caption }}</figcaption></figure></li>{% endfor %}</ul></section>{% endif %}
     {% if b.cta_title %}<section><h2>{{ b.cta_title }}</h2><p>{{ b.cta_text }}</p></section>{% endif %}
+{% elif page.kind == "contact" %}
+    <h1>{{ b.heading }}</h1>
+    {% for p in b.intro %}<p>{{ p }}</p>{% endfor %}
+    <ul>
+      {% if b.contact_email %}<li>{{ b.email_label }}: <a href="mailto:{{ b.contact_email }}">{{ b.contact_email }}</a></li>{% endif %}
+      {% if b.contact_phone %}<li>{{ b.phone_label }}: <a href="tel:{{ b.contact_phone|cut:' ' }}">{{ b.contact_phone }}</a></li>{% endif %}
+      {% if b.instagram %}<li>Instagram: <a href="https://www.instagram.com/{{ b.instagram }}/" rel="me">@{{ b.instagram }}</a></li>{% endif %}
+      {% if b.facebook %}<li>Facebook: <a href="{{ b.facebook }}" rel="me">{{ b.facebook }}</a></li>{% endif %}
+    </ul>
 {% else %}
     <h1>{{ b.heading }}</h1>
     {% if b.intro %}<p>{{ b.intro }}</p>{% endif %}
@@ -84,5 +93,6 @@
     {% if b.contact_email %}<a href="mailto:{{ b.contact_email }}">{{ b.contact_email }}</a>{% endif %}
     {% if b.contact_phone %}<a href="tel:{{ b.contact_phone|cut:' ' }}">{{ b.contact_phone }}</a>{% endif %}
     {% if b.instagram %}<a href="https://www.instagram.com/{{ b.instagram }}/" rel="me">@{{ b.instagram }}</a>{% endif %}
+    {% if b.facebook %}<a href="{{ b.facebook }}" rel="me">Facebook</a>{% endif %}
   </footer>
 </div>{% endwith %}

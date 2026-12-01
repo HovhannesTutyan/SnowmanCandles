@@ -45,7 +45,10 @@ class AddressTests(TestCase):
     def test_helpers(self):
         self.assertEqual(clip("word " * 50, 20), "word word word word…")
         self.assertEqual(format_price(Decimal("1234.5"), "USD"), "$1,234.50")
-        self.assertEqual(format_price(Decimal("12000"), "AMD"), "12,000 ֏")
+        self.assertEqual(format_price(Decimal("6000"), "AMD", "hy"), "6000 ֏")
+        self.assertEqual(format_price(Decimal("12000"), "AMD", "hy"), "12 000 ֏")
+        self.assertEqual(format_price(Decimal("6000"), "AMD", "en"), "6,000 ֏")
+        self.assertEqual(format_price(Decimal("12000"), "AMD", "ru"), "12 000 ֏")
 
 
 @override_settings(SITE_URL="https://shop.example")
@@ -58,6 +61,7 @@ class PageTests(MediaTestMixin, TestCase):
         content.save()
         cls.candle = make_candle(
             title="Holly Candle",
+            price="6000",
             title_hy="Սուրբծննդյան մոմ",
             title_ru="Свеча с остролистом",
             is_featured=True,
@@ -113,7 +117,7 @@ class PageTests(MediaTestMixin, TestCase):
         self.assertIn('property="og:title" content="Holly Candle — Test Studio"', html)
         self.assertRegex(html, r'property="og:image" content="https://shop\.example/media/candles/')
         self.assertIn('property="og:locale" content="en_US"', html)
-        self.assertIn('property="product:price:amount" content="12.50"', html)
+        self.assertIn('property="product:price:amount" content="6000.00"', html)
 
     def test_description_is_shortened_and_escaped(self):
         html = self.get("/en/candles/" + self.candle.slug)
@@ -128,8 +132,8 @@ class PageTests(MediaTestMixin, TestCase):
         product = data["Product"]
         self.assertEqual(product["name"], "Սուրբծննդյան մոմ")
         self.assertEqual(product["brand"]["name"], "Test Studio")
-        self.assertEqual(product["offers"]["price"], "12.50")
-        self.assertEqual(product["offers"]["priceCurrency"], "USD")
+        self.assertEqual(product["offers"]["price"], "6000.00")
+        self.assertEqual(product["offers"]["priceCurrency"], "AMD")
         self.assertEqual(product["offers"]["availability"], "https://schema.org/InStock")
         shipping = product["offers"]["shippingDetails"]
         self.assertEqual(shipping["shippingRate"]["value"], 0)
@@ -155,7 +159,7 @@ class PageTests(MediaTestMixin, TestCase):
         self.assertIn("<h1>", root)
         self.assertIn(f'href="/en/candles/{self.candle.slug}"', root)
         self.assertIn(f'href="/en/collections/{self.collection.slug}"', root)
-        self.assertIn("$12.50", root)
+        self.assertIn("6,000 ֏", root)
 
         product = self.get("/en/collections/" + self.collection.slug)
         self.assertIn("<h1>Winter Set</h1>", product)
@@ -186,6 +190,23 @@ class PageTests(MediaTestMixin, TestCase):
                       self.get("/en/candles/" + self.candle.slug))
         # An empty Armenian box gives the automatic Armenian text, not the English one.
         self.assertIn("<title data-ssr>Test Studio — ձեռքով", self.get("/"))
+
+    def test_contact_page(self):
+        content = HomePageContent.load()
+        content.contact_email = "hello@example.com"
+        content.contact_phone = "+374 91 234567"
+        content.facebook_url = "https://www.facebook.com/teststudio"
+        content.save()
+        html = self.get("/ru/contact")
+        self.assertIn("<title data-ssr>Контакты — Test Studio</title>", html)
+        self.assertIn('<h1>Свяжитесь с нами</h1>', html)
+        self.assertIn('href="mailto:hello@example.com"', html)
+        self.assertIn('href="tel:+37491234567"', html)
+        data = self.json_ld(html)
+        self.assertEqual(data["ContactPage"]["url"], "https://shop.example/ru/contact")
+        self.assertEqual(data["OnlineStore"]["telephone"], "+374 91 234567")
+        self.assertIn("https://www.facebook.com/teststudio", data["OnlineStore"]["sameAs"])
+        self.assertIn('href="/ru/contact"', html)  # in the menu of every page
 
     def test_basket_and_checkout_are_kept_out_of_search(self):
         for url in ["/basket", "/en/checkout"]:
@@ -246,7 +267,7 @@ class RobotsAndSitemapTests(MediaTestMixin, TestCase):
         self.assertEqual(response["Content-Type"], "application/xml; charset=utf-8")
         xml = response.content.decode()
         self.assertTrue(xml.startswith('<?xml version="1.0"'))
-        for path in ["", "/candle-care", "/ingredients", "/decorate",
+        for path in ["", "/candle-care", "/ingredients", "/decorate", "/contact",
                      f"/candles/{candle.slug}", f"/collections/{collection.slug}"]:
             for prefix in ["", "/en", "/ru"]:
                 loc = f"https://shop.example{prefix}{path}" if prefix or path else "https://shop.example/"
@@ -256,4 +277,4 @@ class RobotsAndSitemapTests(MediaTestMixin, TestCase):
         self.assertNotIn("basket", xml)
         self.assertNotIn("checkout", xml)
         root = ElementTree.fromstring(response.content)
-        self.assertEqual(len(root), 6 * 3)
+        self.assertEqual(len(root), 7 * 3)

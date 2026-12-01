@@ -103,9 +103,10 @@ class HomePageContent(models.Model):
     )
     currency = models.CharField(
         max_length=3,
-        default="USD",
-        validators=[RegexValidator(r"^[A-Z]{3}$", "Use a 3-letter code like USD or EUR.")],
-        help_text="3-letter currency code used to show prices (USD, EUR, AMD…).",
+        default="AMD",
+        validators=[RegexValidator(r"^[A-Z]{3}$", "Use a 3-letter code like AMD or USD.")],
+        help_text="3-letter currency code used to show prices (AMD = Armenian dram, USD, EUR…). "
+        "Changing it doesn't convert the prices: set each product's price in this currency.",
     )
     ticker_messages = models.TextField(
         default=(
@@ -204,6 +205,12 @@ class HomePageContent(models.Model):
 
     # Newsletter
     newsletter_title = models.CharField(max_length=120, default="Be first to see new pieces")
+    newsletter_success_text = models.CharField(
+        "newsletter thank-you message",
+        max_length=200,
+        default="Thank you! You're on the list. We'll write when new pieces arrive.",
+        help_text="Shown after someone subscribes.",
+    )
     newsletter_text = models.CharField(
         max_length=255,
         default="New designs come in small batches. Join the list for drops and studio news.",
@@ -213,10 +220,20 @@ class HomePageContent(models.Model):
     footer_text = models.CharField(
         max_length=255, default="Hand-cast, hand-painted candles and candle sets."
     )
+
+    # Contact page (/contact), also used in the footer
+    contact_title = models.CharField("contact page title", max_length=120, default="Get in touch")
+    contact_text = models.TextField(
+        "contact page text",
+        default="Questions about a candle, a custom order or delivery? Write, call or message us on social media. We usually reply within a day.",
+    )
     contact_email = models.EmailField(blank=True)
-    contact_phone = models.CharField(max_length=40, blank=True)
+    contact_phone = models.CharField(max_length=40, blank=True, help_text="e.g. +374 91 234567")
     instagram_handle = models.CharField(
         max_length=60, blank=True, help_text="Without the @, e.g. hugcrafts"
+    )
+    facebook_url = models.URLField(
+        "Facebook page", blank=True, help_text="The full link, e.g. https://www.facebook.com/hugcrafts"
     )
 
     # Product pages (shared by every product)

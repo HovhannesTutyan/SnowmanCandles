@@ -4,11 +4,11 @@ import { useLocation } from 'react-router'
 import { useCart } from '../../context/cart'
 import { useI18n } from '../../i18n/context'
 import { Link } from '../../i18n/Link'
-import { BagIcon, CloseIcon, LogoIcon, MenuIcon, SearchIcon } from '../icons'
+import { BagIcon, CloseIcon, LogoIcon, MenuIcon } from '../icons'
 import styles from './Header.module.css'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
-// Homepage sections work from every page; the footer is on every page.
+// Homepage sections work from every page.
 const NAV_LINKS = [
   { to: '/#winter', key: 'shop' },
   { to: '/#made', key: 'made' },
@@ -16,7 +16,7 @@ const NAV_LINKS = [
   { to: '/ingredients', key: 'ingredients' },
   { to: '/candle-care', key: 'care' },
   { to: '/#custom', key: 'custom' },
-  { to: '#footer', key: 'contact' },
+  { to: '/contact', key: 'contact' },
 ] as const
 
 interface HeaderProps {
@@ -52,30 +52,21 @@ export function Header({ studioName }: HeaderProps) {
           aria-label={t.nav.main}
           className={`${styles.nav} ${menuOpen ? styles.navOpen : ''}`}
         >
-          {NAV_LINKS.map((link) =>
-            link.to.startsWith('#') ? (
-              <a key={link.to} href={link.to} onClick={() => setMenuOpen(false)}>
-                {t.nav[link.key]}
-              </a>
-            ) : (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setMenuOpen(false)}
-                aria-current={path(link.to) === pathname ? 'page' : undefined}
-              >
-                {t.nav[link.key]}
-              </Link>
-            ),
-          )}
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              onClick={() => setMenuOpen(false)}
+              aria-current={path(link.to) === pathname ? 'page' : undefined}
+            >
+              {t.nav[link.key]}
+            </Link>
+          ))}
         </nav>
 
         <div className={styles.actions}>
           <LanguageSwitcher />
-          {/* Search is visual only for now. The bag opens the basket panel. */}
-          <button type="button" className={styles.iconButton} aria-label={t.header.search}>
-            <SearchIcon />
-          </button>
+          {/* The bag opens the basket panel. */}
           <button
             type="button"
             className={styles.iconButton}

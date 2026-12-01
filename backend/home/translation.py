@@ -24,8 +24,8 @@ class HomePageContentTranslation(ShopTranslationOptions):
         "video_title", "video_caption",
         "single_tile_text", "sets_tile_text",
         "custom_title", "custom_text", "custom_button_text",
-        "newsletter_title", "newsletter_text",
-        "footer_text",
+        "newsletter_title", "newsletter_text", "newsletter_success_text",
+        "footer_text", "contact_title", "contact_text",
         "price_note", "ships_in", "care_text", "shipping_text", "story_title", "story_text",
         "delivery_text", "order_success_text",
     )
