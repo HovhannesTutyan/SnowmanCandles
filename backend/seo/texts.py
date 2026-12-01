@@ -13,6 +13,10 @@ TEXTS = {
         "ingredients_title": "What's inside our candles",
         "ingredients_description": "Soy wax, hand-cast plaster, wicks, fragrance and colour: "
         "everything that goes into our handmade candles.",
+        "contact_title": "Contact us",
+        "contact_description": "Questions about a candle, a custom order or delivery? Email, call or message HugCrafts on Instagram or Facebook.",
+        "email": "Email",
+        "phone": "Phone",
         "decorate_title": "Decorate with candles",
         "decorate_description": "Styling ideas for candles and hand-cast plaster décor, room by "
         "room, with a gallery of candlelit scenes.",
@@ -50,6 +54,10 @@ TEXTS = {
         "ingredients_title": "Ինչից են պատրաստված մեր մոմերը",
         "ingredients_description": "Սոյայի մոմ, ձեռքով ձուլված գիպս, պատրույգներ, բույր և "
         "գույն՝ այն ամենը, ինչից պատրաստվում են մեր ձեռագործ մոմերը։",
+        "contact_title": "Կապ",
+        "contact_description": "Հարցեր մոմի, անհատական պատվերի կամ առաքման մասին։ Գրեք, զանգահարեք կամ գրեք HugCrafts-ին Instagram-ում կամ Facebook-ում։",
+        "email": "Էլ. փոստ",
+        "phone": "Հեռախոս",
         "decorate_title": "Զարդարեք մոմերով",
         "decorate_description": "Գաղափարներ մոմերով և ձեռքով ձուլված գիպսե դեկորով "
         "ձևավորելու համար՝ սենյակ առ սենյակ, մոմի լույսով տեսարանների պատկերասրահով։",
@@ -87,6 +95,10 @@ TEXTS = {
         "ingredients_title": "Из чего сделаны наши свечи",
         "ingredients_description": "Соевый воск, гипс ручного литья, фитили, аромат и цвет — "
         "всё, из чего сделаны наши свечи ручной работы.",
+        "contact_title": "Контакты",
+        "contact_description": "Вопросы о свече, индивидуальном заказе или доставке? Напишите, позвоните или свяжитесь с HugCrafts в Instagram или Facebook.",
+        "email": "Эл. почта",
+        "phone": "Телефон",
         "decorate_title": "Декор со свечами",
         "decorate_description": "Идеи, как украсить дом свечами и гипсовым декором ручного "
         "литья, комната за комнатой, и галерея сцен при свечах.",

@@ -27,6 +27,8 @@ class SeoSettings(models.Model):
     ingredients_description = seo_description("ingredients page: search description")
     decorate_title = seo_title("decorate page: search title")
     decorate_description = seo_description("decorate page: search description")
+    contact_title = seo_title("contact page: search title")
+    contact_description = seo_description("contact page: search description")
 
     share_image = models.ImageField(
         "preview image for shared links",

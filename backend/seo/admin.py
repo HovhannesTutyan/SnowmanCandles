@@ -17,6 +17,7 @@ PAGES = [
     ("care", "Candle care page"),
     ("ingredients", "Ingredients page"),
     ("decorate", "Decorate page"),
+    ("contact", "Contact page"),
 ]
 
 SEO_FIELDSET_DESCRIPTION = (

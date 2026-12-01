@@ -11,10 +11,10 @@ interface FooterProps {
 }
 
 export function Footer({ content }: FooterProps) {
-  const { studio_name, footer_text, contact_email, contact_phone, instagram_handle } = content
+  const { studio_name, footer_text, contact_email, contact_phone, instagram_handle, facebook_url } = content
   const { t } = useI18n()
   const handle = instagram_handle.replace(/^@/, '')
-  const hasContact = Boolean(contact_email || contact_phone || handle)
+  const hasContact = Boolean(contact_email || contact_phone || handle || facebook_url)
 
   return (
     <footer id="footer" className={styles.footer}>
@@ -38,7 +38,7 @@ export function Footer({ content }: FooterProps) {
           <Link to="/ingredients">{t.footer.ingredients}</Link>
           <Link to="/candle-care">{t.footer.care}</Link>
           <Link to="/#custom">{t.footer.custom}</Link>
-          <a href="#footer">{t.footer.contact}</a>
+          <Link to="/contact">{t.footer.contact}</Link>
         </nav>
 
         {hasContact && (
@@ -51,6 +51,11 @@ export function Footer({ content }: FooterProps) {
             {handle && (
               <a href={`https://instagram.com/${handle}`} target="_blank" rel="noopener noreferrer">
                 Instagram @{handle}
+              </a>
+            )}
+            {facebook_url && (
+              <a href={facebook_url} target="_blank" rel="noopener noreferrer">
+                Facebook
               </a>
             )}
           </div>

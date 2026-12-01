@@ -7,6 +7,8 @@ from django.utils.text import slugify
 
 LOW_STOCK_THRESHOLD = 5
 DEFAULT_TINT = "#E4ECDC"
+# The starting price of a new product, in the shop's currency (AMD).
+DEFAULT_PRICE = Decimal("6000")
 
 validate_hex_color = RegexValidator(
     r"^#[0-9A-Fa-f]{6}$", "Enter a colour like #E4ECDC.", code="invalid_color"
@@ -52,7 +54,11 @@ class BaseItem(models.Model):
     description = models.TextField()
     image = models.ImageField()  # upload_to is set on each concrete model
     price = models.DecimalField(
-        max_digits=8, decimal_places=2, validators=[validate_positive_price]
+        max_digits=10,
+        decimal_places=2,
+        default=DEFAULT_PRICE,
+        validators=[validate_positive_price],
+        help_text="In the shop's currency (Home → Site content → Currency), e.g. 6000 for 6000 ֏.",
     )
     stock = models.PositiveIntegerField(default=0, help_text="Number of units in stock.")
     tint = models.CharField(

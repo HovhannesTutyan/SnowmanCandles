@@ -6,6 +6,7 @@ import { LOCALE_PREFIX, LOCALES } from './i18n/locales'
 import { BasketPage } from './pages/BasketPage'
 import { CareTipsPage } from './pages/CareTipsPage'
 import { CheckoutPage } from './pages/CheckoutPage'
+import { ContactPage } from './pages/ContactPage'
 import { DecoratePage } from './pages/DecoratePage'
 import { HomePage } from './pages/HomePage'
 import { IngredientsPage } from './pages/IngredientsPage'
@@ -20,6 +21,7 @@ const pages: RouteObject[] = [
   { path: 'candle-care', element: <CareTipsPage /> },
   { path: 'ingredients', element: <IngredientsPage /> },
   { path: 'decorate', element: <DecoratePage /> },
+  { path: 'contact', element: <ContactPage /> },
   { path: 'basket', element: <BasketPage /> },
   { path: 'checkout', element: <CheckoutPage /> },
   { path: '*', element: <NotFoundPage /> },

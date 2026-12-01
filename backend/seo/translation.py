@@ -14,4 +14,5 @@ class SeoSettingsTranslation(ShopTranslationOptions):
         "care_title", "care_description",
         "ingredients_title", "ingredients_description",
         "decorate_title", "decorate_description",
+        "contact_title", "contact_description",
     )

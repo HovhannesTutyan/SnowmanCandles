@@ -88,7 +88,11 @@ function HomeView({ data }: { data: HomeData }) {
         buttonText={content.custom_button_text}
         images={[images.custom_1, images.custom_2]}
       />
-      <Newsletter title={content.newsletter_title} text={content.newsletter_text} />
+      <Newsletter
+        title={content.newsletter_title}
+        text={content.newsletter_text}
+        successText={content.newsletter_success_text}
+      />
     </>
   )
 }

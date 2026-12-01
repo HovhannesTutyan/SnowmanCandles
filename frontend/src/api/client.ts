@@ -8,6 +8,7 @@ import type {
   OrderRequest,
   OutOfStockProblem,
   PlacedOrder,
+  SubscribeRequest,
   ProductDetail,
   ProductKind,
   SiteContent,
@@ -115,6 +116,11 @@ export function fetchCartQuote(
 
 export function placeOrder(order: OrderRequest, locale: Locale): Promise<PlacedOrder> {
   return postJson<PlacedOrder>('/api/orders/', locale, order)
+}
+
+/** Adds an email to the newsletter list (the answer is the same if it's already on it). */
+export function subscribe(request: SubscribeRequest, locale: Locale): Promise<unknown> {
+  return postJson<unknown>('/api/subscribe/', locale, request)
 }
 
 /** The lines a 409 "out of stock" answer points at, or null for any other error. */

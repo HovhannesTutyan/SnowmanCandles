@@ -11,6 +11,16 @@ describe('createPriceFormatter', () => {
     expect(createPriceFormatter('EUR')('1250.5')).toBe('€1,250.50')
   })
 
+  it('shows dram with the ֏ sign and no decimals, in each language', () => {
+    // Non-breaking spaces keep the number and the sign on one line.
+    const amd = (locale: string, price: string) => createPriceFormatter('AMD', locale)(price).replace(/\s/g, ' ')
+    expect(amd('hy-AM', '6000.00')).toBe('6000 ֏')
+    expect(amd('hy-AM', '12000.00')).toBe('12 000 ֏')
+    expect(amd('en-US', '6000.00')).toBe('6,000 ֏')
+    expect(amd('ru-RU', '6000.00')).toBe('6 000 ֏')
+    expect(amd('ru-RU', '1250000.00')).toBe('1 250 000 ֏')
+  })
+
   it('falls back gracefully for an unknown currency code', () => {
     expect(createPriceFormatter('ZZ')('24')).toBe('24.00 ZZ')
   })

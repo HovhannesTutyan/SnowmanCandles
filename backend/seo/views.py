@@ -44,6 +44,7 @@ def _entries(origin):
         ("/candle-care", updated(CarePage.load()), []),
         ("/ingredients", updated(IngredientsPage.load()), []),
         ("/decorate", updated(DecoratePage.load()), []),
+        ("/contact", updated(content), []),
     ]
     for model, kind in [(Candle, "candles"), (Collection, "collections")]:
         for item in model.objects.prefetch_related("gallery").order_by("pk"):

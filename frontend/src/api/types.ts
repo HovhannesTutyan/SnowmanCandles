@@ -89,10 +89,14 @@ export interface SiteContent {
   custom_button_text: string
   newsletter_title: string
   newsletter_text: string
+  newsletter_success_text: string
   footer_text: string
   contact_email: string
   contact_phone: string
   instagram_handle: string
+  facebook_url: string
+  contact_title: string
+  contact_text: string
   // Shared by every product page
   price_note: string
   ships_in: string
@@ -315,6 +319,14 @@ export interface OrderRequest {
 export interface PlacedOrder {
   number: string
   total: string
+}
+
+/** POST /api/subscribe/: the home page's newsletter form. */
+export interface SubscribeRequest {
+  email: string
+  language: string
+  /** Hidden field: left empty by people. */
+  website: string
 }
 
 /** 409 from POST /api/orders/: lines (by index) with too few in stock. */

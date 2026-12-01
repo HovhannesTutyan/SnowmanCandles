@@ -66,6 +66,15 @@
   font-weight: 200;
   line-height: 0.92;
   letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+}
+
+/* Armenian words are long ("պատրաստված" is one word) and can't wrap, so the title is
+   smaller there to stay beside the photo instead of running under it. */
+:global(html:lang(hy)) .heroTitle {
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
 .heroLede {
